@@ -1,19 +1,21 @@
-# Compilation développeur uniquement : l'utilisateur final reçoit un EXE.
-# Compatible avec le compilateur fourni par .NET Framework 4.8.
+# Compilation développeur : le résultat portable reste dist\SESU-Edge.exe.
+# Utilise MSBuild et le pack de ciblage .NET Framework 4.8 de Visual Studio.
 $ErrorActionPreference = 'Stop'
 Set-Location $PSScriptRoot
-$compiler = Join-Path $env:SystemRoot 'Microsoft.NET\Framework\v4.0.30319\csc.exe'
-if (!(Test-Path $compiler)) { throw '.NET Framework 4.8 est nécessaire.' }
-New-Item -ItemType Directory -Force dist | Out-Null
-$sources = @(Get-ChildItem -Path src -Recurse -Filter *.cs | Sort-Object FullName | ForEach-Object { $_.FullName })
-$arguments = @(
-    '/nologo', '/target:winexe', '/platform:x86', '/optimize+', '/langversion:5',
-    '/codepage:65001', '/reference:System.dll', '/reference:System.Core.dll',
-    '/reference:System.Windows.Forms.dll', '/reference:System.Drawing.dll',
-    '/reference:System.Xml.dll',
-    '/win32icon:src/Assets/App.ico', '/win32manifest:src/Properties/app.manifest',
-    '/resource:src/Assets/ETOI.png,SesuEdge.Brand.png', '/out:dist/SESU-Edge.exe'
-)
-& $compiler $arguments $sources
-if ($LASTEXITCODE -ne 0) { throw "Compilation échouée : $LASTEXITCODE" }
-Write-Host 'Compilation terminée : dist\SESU-Edge.exe'
+
+$msbuild = Get-Command MSBuild.exe -ErrorAction SilentlyContinue
+if ($msbuild) {
+    $compiler = $msbuild.Source
+} else {
+    $vswhere = Join-Path ${env:ProgramFiles(x86)} 'Microsoft Visual Studio\Installer\vswhere.exe'
+    if (!(Test-Path $vswhere)) {
+        throw 'Installez la charge de travail Developpement Desktop .NET de Visual Studio.'
+    }
+    $compiler = & $vswhere -latest -products '*' -requires Microsoft.Component.MSBuild -find 'MSBuild\**\Bin\MSBuild.exe' | Select-Object -First 1
+    if (!$compiler) { throw 'MSBuild introuvable. Verifiez Visual Studio Installer.' }
+}
+
+& $compiler 'SESU-Edge.csproj' '/nologo' '/t:Rebuild' '/p:Configuration=Release' '/p:Platform=x86' '/m'
+if ($LASTEXITCODE -ne 0) { throw "Echec de la compilation : $LASTEXITCODE" }
+if (!(Test-Path 'dist\SESU-Edge.exe')) { throw 'Executable de sortie introuvable.' }
+Write-Host 'Compilation terminee : dist\SESU-Edge.exe'

@@ -8,8 +8,11 @@ Le moteur V3 a été validé par le mainteneur dans sa VM Windows 7 SP1 x86 avec
 
 L'argument `--self-test` vérifie les URL autorisées et refusées (HTTP, faux domaine, identifiants dans l'URL, port non autorisé), ainsi que le filtrage d'un cache synthétique. Le workflow GitHub compile l'EXE x86 et exécute ces tests hors ligne sur un runner Windows. Les tests ne contactent pas Schneider et ne nécessitent aucune installation SESU.
 
+Le test `--self-test-ui` construit le formulaire sans l’afficher : il vérifie notamment le logo, les menus et les colonnes utilisées par le moteur. Il ne valide pas l’ouverture du concepteur Visual Studio ni le rendu dans la VM.
+
 ## Recette manuelle avant déploiement
 
+- [ ] Ouvrir la solution et le concepteur de MainForm dans Visual Studio.
 - [ ] Lancer l'EXE sans élévation dans Windows 7 SP1 x86.
 - [ ] Confirmer le logo et les menus Fichier / Aide / À propos.
 - [ ] Contrôle réussi dans SESU puis actualisation : liste cohérente.

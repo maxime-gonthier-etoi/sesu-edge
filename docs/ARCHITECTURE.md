@@ -9,7 +9,10 @@ Le code C# reste volontairement compatible avec le compilateur C# 5 de .NET Fram
 | `src/Core/Models.cs` | Structures sérialisables entre AppDomains |
 | `src/Core/EdgeLauncher.cs` | Détection du navigateur, validation finale et transmission d'un lien |
 | `src/Core/SelfTest.cs` | Tests hors ligne sans données réelles |
-| `src/UI/MainForm.cs` | Interface et séquence de lecture/envoi |
+| `src/UI/MainForm.cs` | Événements et séquence de lecture/envoi |
+| `src/UI/MainForm.Designer.cs` | Placement des contrôles, éditable avec le concepteur |
+| `src/UI/MainForm.resx` | Ressources du formulaire |
+| `SESU-Edge.sln` / `SESU-Edge.csproj` | Solution et projet .NET Framework 4.8, x86 |
 | `src/Assets/` | Logo et icône embarqués dans l'EXE |
 
 ## Séquence
