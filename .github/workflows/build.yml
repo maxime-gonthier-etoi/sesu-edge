@@ -19,15 +19,15 @@ jobs:
       - name: Offline tests
         shell: powershell
         run: |
-          $p = Start-Process -FilePath '.\dist\SESU-Edge.exe' -ArgumentList '--self-test' -Wait -PassThru
+          $p = Start-Process -FilePath '.\bin\Release\SESU-Edge.exe' -ArgumentList '--self-test' -Wait -PassThru
           if ($p.ExitCode -ne 0) { throw "Tests offline : code $($p.ExitCode)" }
       - name: Windows Forms smoke test
         shell: powershell
         run: |
-          $p = Start-Process -FilePath '.\dist\SESU-Edge.exe' -ArgumentList '--self-test-ui' -Wait -PassThru
+          $p = Start-Process -FilePath '.\bin\Release\SESU-Edge.exe' -ArgumentList '--self-test-ui' -Wait -PassThru
           if ($p.ExitCode -ne 0) { throw "Tests interface : code $($p.ExitCode)" }
       - name: Portable executable
         uses: actions/upload-artifact@v4
         with:
           name: SESU-Edge-Win7-x86
-          path: dist/SESU-Edge.exe
+          path: bin/Release/SESU-Edge.exe

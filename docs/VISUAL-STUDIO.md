@@ -34,7 +34,7 @@ Le projet active le concepteur Windows Forms hors processus pour faciliter la co
 
 ## Compiler et tester
 
-Sélectionner **Release | x86** dans la barre d'outils, puis **Générer > Générer la solution** (Ctrl+Maj+B). Le fichier portable est dans `dist/SESU-Edge.exe`. En configuration Debug il est dans `bin/Debug/SESU-Edge.exe`.
+Sélectionner **Release | x86** dans la barre d'outils, puis **Générer > Générer la solution** (Ctrl+Maj+B). Le fichier portable est dans `bin/Release/SESU-Edge.exe`. En configuration Debug il est dans `bin/Debug/SESU-Edge.exe`.
 
 Autre possibilité depuis PowerShell sur le poste de développement : `.\build.ps1`. Le script utilise le MSBuild de Visual Studio.
 
@@ -42,4 +42,4 @@ Les tests hors ligne du catalogue (`--self-test`) et du chargement des contrôle
 
 ## Proposer les modifications
 
-Créer une branche dédiée, enregistrer les changements (y compris les fichiers `.Designer.cs` et `.resx`), compiler, puis ouvrir une Pull Request. Le mainteneur valide l'intégration. Ne pas inclure le dossier `dist` ni les fichiers utilisateurs Visual Studio.
+Créer une branche dédiée, enregistrer les changements (y compris les fichiers `.Designer.cs` et `.resx`), compiler, puis ouvrir une Pull Request. Le mainteneur valide l'intégration. Ne pas inclure les dossiers `bin` et `obj` ni les fichiers utilisateurs Visual Studio.
