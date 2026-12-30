@@ -325,7 +325,7 @@ namespace SesuEdge
         private void ShowAbout()
         {
             MessageBox.Show(this,
-                "SESU Edge 1.0.0\nProjet maintenu par Maxime Gonthier – ETOI\n\nAssistant indépendant pour Schneider Electric Software Update.\n\n" +
+                "SESU Edge " + Application.ProductVersion + "\nProjet maintenu par Maxime Gonthier – ETOI\n\nAssistant indépendant pour Schneider Electric Software Update.\n\n" +
                 "Windows 7 SP1 x86 · SESU 3.0.12 · .NET Framework 4.8\n" +
                 "Fonctionne en parallèle de SESU, sans remplacer le logiciel officiel.\n" +
                 "Gratuit pour usage personnel et professionnel. Revente interdite.\nAucune installation automatique. Projet indépendant de Schneider Electric.",
