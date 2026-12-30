@@ -1,0 +1,28 @@
+name: Build and offline tests
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: windows-2022
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Compile x86
+        shell: powershell
+        run: .\build.ps1
+      - name: Offline tests
+        shell: powershell
+        run: |
+          $p = Start-Process -FilePath '.\dist\SESU-Edge.exe' -ArgumentList '--self-test' -Wait -PassThru
+          if ($p.ExitCode -ne 0) { throw "Tests offline : code $($p.ExitCode)" }
+      - name: Portable executable
+        uses: actions/upload-artifact@v4
+        with:
+          name: SESU-Edge-Win7-x86
+          path: dist/SESU-Edge.exe

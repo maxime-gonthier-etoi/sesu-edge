@@ -1,0 +1,11 @@
+dist/
+bin/
+obj/
+.vs/
+*.user
+*.suo
+*.pdb
+*.clef
+*.log
+UpdateManagerData
+SESU-Analyse.zip
