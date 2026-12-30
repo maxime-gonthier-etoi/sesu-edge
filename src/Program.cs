@@ -17,6 +17,22 @@ namespace SesuEdge
 
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
+
+            if (args.Length == 1 && args[0] == "--self-test-ui")
+            {
+                // Contrôle hors ligne de la construction graphique et du logo.
+                try
+                {
+                    using (var form = new MainForm())
+                        Environment.ExitCode = form.VerifyDesignerLayout() ? 0 : 1;
+                }
+                catch (Exception)
+                {
+                    Environment.ExitCode = 2;
+                }
+                return;
+            }
+
             Application.Run(new MainForm());
         }
     }

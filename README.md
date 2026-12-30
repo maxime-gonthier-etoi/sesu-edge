@@ -73,11 +73,15 @@ Voir [architecture](docs/ARCHITECTURE.md), [dépannage](docs/DEPANNAGE.md) et [v
 
 Le code C# WinForms cible .NET Framework 4.8, x86, avec des modules séparés et des commentaires en français. Aucune dépendance NuGet n'est nécessaire.
 
+**Modification graphique :** ouvrir `SESU-Edge.sln` dans Visual Studio Community 2026 (charge de travail Développement Desktop .NET, pack de ciblage 4.8). Dans `src/UI`, ouvrir `MainForm.cs` avec **Afficher le concepteur** (Maj+F7). Sélectionner Release | x86 et générer la solution pour créer l'EXE dans `dist`.
+
+Voir le [guide Visual Studio](docs/VISUAL-STUDIO.md) pour modifier l'IHM, conserver les événements et compiler. Le moteur SESU n'est pas nécessaire sur le poste de développement.
+
 ```powershell
 .\build.ps1
 ```
 
-Le résultat est `dist/SESU-Edge.exe`. Le script de compilation est réservé aux développeurs ; les utilisateurs téléchargent l'EXE portable. Les tests hors ligne sont intégrés (argument `--self-test`).
+Le résultat est `dist/SESU-Edge.exe`. Le script de compilation est réservé aux développeurs ; les utilisateurs téléchargent l'EXE portable. Les tests hors ligne du catalogue (`--self-test`) et du chargement de l’interface (`--self-test-ui`) sont intégrés.
 
 Les propositions sont bienvenues via issues et pull requests. Toute contribution destinée au dépôt principal doit être validée par [Maxime Gonthier](https://github.com/maxime-gonthier-etoi). Voir [CONTRIBUTING.md](CONTRIBUTING.md). Les règles de branche sont administrées par le mainteneur.
 
