@@ -1,4 +1,4 @@
-# Compilation développeur : le résultat portable reste dist\SESU-Edge.exe.
+# Compilation développeur : le résultat portable reste bin\Release\SESU-Edge.exe.
 # Utilise MSBuild et le pack de ciblage .NET Framework 4.8 de Visual Studio.
 $ErrorActionPreference = 'Stop'
 Set-Location $PSScriptRoot
@@ -17,5 +17,5 @@ if ($msbuild) {
 
 & $compiler 'SESU-Edge.csproj' '/nologo' '/t:Rebuild' '/p:Configuration=Release' '/p:Platform=x86' '/m'
 if ($LASTEXITCODE -ne 0) { throw "Echec de la compilation : $LASTEXITCODE" }
-if (!(Test-Path 'dist\SESU-Edge.exe')) { throw 'Executable de sortie introuvable.' }
-Write-Host 'Compilation terminee : dist\SESU-Edge.exe'
+if (!(Test-Path 'bin\Release\SESU-Edge.exe')) { throw 'Executable de sortie introuvable.' }
+Write-Host 'Compilation terminee : bin\Release\SESU-Edge.exe'
